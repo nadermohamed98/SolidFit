@@ -1,0 +1,733 @@
+{
+  "meta": {
+    "title": "SolidFit · AI personal trainer & nutrition coach",
+    "description": "Personal meal plans and training built around your body, your goal and your budget. In Arabic and English.",
+    "pages": {
+      "login": "Log in",
+      "dashboard": "Dashboard",
+      "plan": "My meal plan",
+      "onboarding": "Your profile",
+      "upgrade": "Upgrade to Pro",
+      "coach": "AI coach",
+      "workouts": "My workouts"
+    }
+  },
+  "nav": {
+    "features": "Features",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "login": "Log in",
+    "start": "Start free",
+    "how": "How it works"
+  },
+  "hero": {
+    "badge": "AI coach · Made for YOU",
+    "title": "Your body. Your food. Your budget.",
+    "titleAccent": "One plan built for you.",
+    "subtitle": "SolidFit reads your InBody results, learns what you like to eat and what you can spend, then builds a nutrition and training plan made only for you, and adapts it as you progress.",
+    "ctaPrimary": "Build my free plan",
+    "ctaSecondary": "See how it works",
+    "preview": {
+      "today": "Today",
+      "day": "Day 3 of 7",
+      "kcal": "kcal",
+      "of": "of {target}",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "meal1": "Foul, eggs & baladi bread",
+      "meal2": "Grilled chicken, rice & salad",
+      "meal3": "Greek yogurt, oats & banana",
+      "budget": "≈ {cost} today",
+      "withinBudget": "Within your budget",
+      "chipKcal": "Daily target",
+      "chipProtein": "Protein a day",
+      "chipInbody": "InBody tracked",
+      "chipInbodySub": "Body fat trending down"
+    }
+  },
+  "footer": {
+    "terms": "Terms & Conditions",
+    "privacy": "Privacy Policy",
+    "disclaimer": "Medical Disclaimer",
+    "refund": "Payment & Refund Policy",
+    "notice": "SolidFit provides general fitness and nutrition information and is not a substitute for medical advice. Consult a qualified professional before starting any diet or exercise programme.",
+    "rights": "All rights reserved."
+  },
+  "auth": {
+    "title": "Log in or create your account",
+    "subtitle": "No passwords. We send a one-time code to your phone.",
+    "phone": "Mobile number",
+    "phoneHint": "Egyptian numbers work without +20",
+    "channel": "Send the code by",
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "send": "Send code",
+    "codeTitle": "Enter the code",
+    "codeSent": "We sent a {length}-digit code to",
+    "verify": "Verify & continue",
+    "resendIn": "Resend in {seconds}s",
+    "resend": "Resend code",
+    "changePhone": "Change number",
+    "genericError": "Something went wrong. Please try again."
+  },
+  "legal": {
+    "gateTitle": "Before you start",
+    "gateSubtitle": "Please read and accept the following. They protect you and explain what SolidFit can and can’t do.",
+    "gateUpdated": "We updated some of our policies. Please review and accept them to continue.",
+    "read": "Read",
+    "agreeAll": "I have read and agree to all of the documents above.",
+    "agreeMedical": "I understand SolidFit is not medical advice, and I will consult a doctor or qualified professional before following any plan. I use SolidFit at my own risk.",
+    "accept": "Accept & continue",
+    "version": "Version {version}",
+    "updated": "Last updated {date}",
+    "back": "Back"
+  },
+  "app": {
+    "welcome": "Welcome to SolidFit",
+    "welcomeSub": "Your account is ready. Next, we will set up your profile and build your first plan.",
+    "profileReady": "Your profile is ready, {name}!",
+    "profileReadySub": "Your AI plan builder arrives in the next update. Your answers are saved, and you can update them anytime.",
+    "editProfile": "Edit my answers",
+    "logout": "Log out",
+    "loading": "Loading…"
+  },
+  "onboarding": {
+    "stepOf": "Step {current} of {total}",
+    "back": "Back",
+    "next": "Continue",
+    "skip": "Skip for now",
+    "finish": "Finish & save my profile",
+    "optional": "Optional",
+    "units": {
+      "cm": "cm",
+      "kg": "kg",
+      "percent": "%",
+      "kcal": "kcal",
+      "liters": "L"
+    },
+    "steps": {
+      "basics": "You",
+      "goal": "Goal",
+      "body": "Body",
+      "health": "Health",
+      "foods": "Foods",
+      "budget": "Budget",
+      "review": "Review"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "generic": "Something went wrong. Please try again.",
+      "load": "We couldn’t load your profile.",
+      "retry": "Try again"
+    },
+    "basics": {
+      "title": "Let’s get to know you",
+      "subtitle": "These basics let us calculate your energy needs accurately.",
+      "name": "What should we call you?",
+      "namePlaceholder": "Your first name",
+      "sex": "Sex",
+      "male": "Male",
+      "female": "Female",
+      "birthdate": "Date of birth",
+      "birthdateHint": "You must be 18 or older to use SolidFit.",
+      "height": "Height"
+    },
+    "goal": {
+      "title": "What are you working towards?",
+      "subtitle": "Your goal and daily activity shape your calories, macros and training.",
+      "goal": "Main goal",
+      "goals": {
+        "lose_fat": {
+          "title": "Lose fat",
+          "desc": "Drop body fat steadily while keeping your muscle."
+        },
+        "maintain": {
+          "title": "Stay in shape",
+          "desc": "Keep your weight and eat healthier."
+        },
+        "build_muscle": {
+          "title": "Build muscle",
+          "desc": "Gain lean mass with a controlled surplus."
+        },
+        "recomp": {
+          "title": "Recomposition",
+          "desc": "Lose fat and build muscle at the same time."
+        }
+      },
+      "activity": "How active is your daily life (outside training)?",
+      "activities": {
+        "sedentary": {
+          "title": "Mostly sitting",
+          "desc": "Desk job, little walking."
+        },
+        "light": {
+          "title": "Lightly active",
+          "desc": "Some walking, on your feet part of the day."
+        },
+        "moderate": {
+          "title": "Moderately active",
+          "desc": "On your feet most of the day."
+        },
+        "active": {
+          "title": "Very active",
+          "desc": "Physical job or lots of walking."
+        },
+        "very_active": {
+          "title": "Extremely active",
+          "desc": "Hard physical work every day."
+        }
+      },
+      "trainingDays": "Training days per week",
+      "trainingLocation": "Where do you train?",
+      "gym": "Gym",
+      "home": "Home",
+      "targetWeight": "Target weight"
+    },
+    "body": {
+      "title": "Your body composition",
+      "subtitle": "An InBody scan gives the most accurate plan. No scan? Your weight is enough to start.",
+      "photoTitle": "Read my InBody report with AI",
+      "photoDesc": "Take or upload a photo of your InBody sheet and we fill the numbers in for you to check.",
+      "weight": "Current weight",
+      "measuredOn": "Measured on",
+      "haveInbody": "I have an InBody result",
+      "haveInbodyHint": "Add the numbers from your sheet for a more precise plan.",
+      "fields": {
+        "skeletal_muscle_mass_kg": "Skeletal muscle mass (SMM)",
+        "body_fat_mass_kg": "Body fat mass",
+        "body_fat_percent": "Body fat (PBF)",
+        "visceral_fat_level": "Visceral fat level",
+        "bmr_kcal": "Basal metabolic rate (BMR)",
+        "total_body_water_l": "Total body water",
+        "inbody_score": "InBody score"
+      },
+      "photoUpload": "Tap to take or choose a photo (JPG, PNG or WebP, up to 8 MB). The photo isn’t kept.",
+      "photoReading": "Reading your report…",
+      "photoReadingHint": "This takes a few seconds.",
+      "photoTooBig": "This photo is larger than 8 MB. Try a smaller one.",
+      "photoCheck": "{count, plural, one {We filled # value from your photo.} other {We filled # values from your photo.}} Please check each highlighted number before you continue."
+    },
+    "health": {
+      "title": "Health check",
+      "subtitle": "Your safety comes first. This helps us keep your plan conservative when needed. It stays private.",
+      "conditions": "Do any of these apply to you?",
+      "flags": {
+        "pregnant_or_breastfeeding": "Pregnant or breastfeeding",
+        "diabetes": "Diabetes or insulin resistance",
+        "kidney_disease": "Kidney disease",
+        "liver_disease": "Liver disease",
+        "heart_condition": "Heart condition",
+        "hypertension": "High blood pressure",
+        "eating_disorder_history": "History of an eating disorder",
+        "recent_surgery_or_injury": "Recent surgery or injury"
+      },
+      "noneHint": "None of these? Just continue.",
+      "medications": "Regular medications",
+      "medicationsPh": "e.g. Metformin, thyroid medication",
+      "otherAllergies": "Other allergies or intolerances",
+      "otherAllergiesPh": "e.g. lactose intolerance, gluten",
+      "notes": "Anything else your coach should know?",
+      "notesPh": "Injuries, foods you avoid for religious reasons, night shifts…",
+      "cautionTitle": "Please talk to your doctor first",
+      "cautionBody": "With these conditions, diet and exercise changes can affect your health and your medication. SolidFit will keep your plan conservative, but it is not medical advice and cannot replace your doctor.",
+      "acknowledge": "I will consult my doctor or a qualified professional before following any plan."
+    },
+    "foods": {
+      "title": "What do you like to eat?",
+      "subtitle": "Your plan is built around food you actually enjoy. Pick a list, then tap foods to add them.",
+      "mode": "Tap foods to mark them as",
+      "like": "Love it",
+      "dislike": "Don’t like",
+      "allergy": "Allergy",
+      "search": "Search foods…",
+      "loading": "Loading foods…",
+      "empty": "No foods match your search.",
+      "hint": "Tap a food again to remove it. Allergies are never included in your plans.",
+      "categories": {
+        "all": "All",
+        "protein": "Proteins",
+        "carbs": "Carbs",
+        "vegetables": "Vegetables",
+        "fruits": "Fruits",
+        "dairy": "Dairy",
+        "healthyFats": "Healthy fats"
+      }
+    },
+    "budget": {
+      "title": "Your monthly food budget",
+      "subtitle": "We pick foods and portions that fit what you can spend, with no expensive surprises.",
+      "monthly": "Monthly budget for your own food",
+      "currency": "EGP",
+      "perDay": "≈ {amount} EGP per day",
+      "tiers": {
+        "low": "Smart & economical: eggs, fava beans, local produce and good-value proteins.",
+        "medium": "Balanced: a good variety of proteins, including chicken, fish and dairy.",
+        "high": "Flexible: premium proteins like beef and salmon, plus more variety."
+      },
+      "meals": "Meals per day",
+      "mealsHint": "Including snacks. You can change this later."
+    },
+    "review": {
+      "title": "Almost done!",
+      "subtitle": "Check your answers. You can change any of them later from your profile.",
+      "edit": "Edit",
+      "none": "None"
+    }
+  },
+  "appNav": {
+    "dashboard": "Dashboard",
+    "plan": "My plan",
+    "profile": "Profile",
+    "logout": "Log out",
+    "upgrade": "Upgrade",
+    "daysLeft": "{count, plural, one {# day left} other {{days} days left}}",
+    "reviewing": "Payment under review",
+    "renew": "Renew Pro",
+    "coach": "Coach",
+    "workouts": "Workouts"
+  },
+  "dashboard": {
+    "hello": "Hi {name} 👋",
+    "subtitle": "Here are your daily targets, calculated from your body and your goal.",
+    "targetsTitle": "Your daily targets",
+    "kcalPerDay": "kcal per day",
+    "tdee": "You burn ~{tdee} kcal/day",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat",
+    "g": "g",
+    "water": "Water",
+    "liters": "{value} L",
+    "dailyBudget": "Food budget / day",
+    "egp": "{value} EGP",
+    "goals": {
+      "lose_fat": "Goal: lose fat",
+      "maintain": "Goal: stay in shape",
+      "build_muscle": "Goal: build muscle",
+      "recomp": "Goal: recomposition"
+    },
+    "bmrMethods": {
+      "katch_mcardle": "Calculated from your lean body mass (InBody)",
+      "inbody": "Using the BMR from your InBody report",
+      "mifflin_st_jeor": "Estimated from weight, height, age and sex. Add an InBody scan for more accuracy"
+    },
+    "notes": {
+      "loss_rate_cap": "We limited your deficit so you lose at a safe pace (max ~0.75% of body weight per week).",
+      "caution_limits": "Because of your health check, calorie changes are kept small.",
+      "no_deficit": "Because of your health check, your plan keeps you at maintenance calories.",
+      "calorie_floor": "Your calories are kept above a safe minimum.",
+      "kidney_protein_cap": "Protein is limited because of kidney health. Follow your doctor’s advice."
+    },
+    "planReady": "Your meal plan is ready",
+    "planReadySub": "7 days of meals built around the food you love.",
+    "days": "Days",
+    "weeklyCost": "Estimated weekly cost",
+    "viewPlan": "Open my plan",
+    "noPlan": "Let’s build your first plan",
+    "noPlanSub": "Our AI coach builds 7 days of meals that hit your targets, using foods you like and within your budget."
+  },
+  "plan": {
+    "build": "Build my plan",
+    "regenerate": "Build a new plan",
+    "title": "Your 7-day meal plan",
+    "weeklyCost": "≈ {cost} this week (budget {budget})",
+    "overBudget": "We couldn’t fit every day within your budget with the current food prices, so this is the cheapest plan we found. Consider raising your budget a little or marking more budget-friendly foods you like.",
+    "emptyTitle": "No plan yet",
+    "emptySub": "Build your first plan in about a minute.",
+    "failedTitle": "We couldn’t build your plan",
+    "failed": {
+      "ai_error": "Our AI coach is not reachable right now. Please try again in a few minutes.",
+      "validation_failed": "The plan didn’t meet our quality checks. Please try again.",
+      "other": "Something went wrong. Please try again."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again."
+    },
+    "caution": "You reported a health condition. Please review this plan with your doctor before following it. SolidFit is not medical advice.",
+    "disclaimer": "SolidFit gives general nutrition information, not medical advice. Consult a doctor or qualified professional before starting any diet, especially if you have a medical condition. Food prices are estimates.",
+    "kcal": "kcal",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat",
+    "g": "g",
+    "ml": "ml",
+    "p": "g P",
+    "c": "g C",
+    "f": "g F",
+    "meals": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Snack"
+    },
+    "days": {
+      "0": "Sat",
+      "1": "Sun",
+      "2": "Mon",
+      "3": "Tue",
+      "4": "Wed",
+      "5": "Thu",
+      "6": "Fri"
+    },
+    "generating": {
+      "title": "Building your plan…",
+      "subtitle": "This usually takes under a minute. You can leave this page; we’ll keep working.",
+      "steps": {
+        "calculating": "Calculating your energy needs",
+        "choosing": "Choosing foods you love",
+        "balancing": "Balancing portions and macros",
+        "budget": "Checking your budget"
+      }
+    },
+    "weeklyBudget": "Weekly budget {budget}",
+    "costLocked": "≈ ••• EGP",
+    "dayCost": "This day",
+    "swap": "Swap",
+    "kg": "kg",
+    "liter": "L",
+    "views": {
+      "meals": "Meals",
+      "grocery": "Grocery list"
+    },
+    "categories": {
+      "protein": "Protein",
+      "carbs": "Carbs & grains",
+      "vegetables": "Vegetables",
+      "fruits": "Fruits",
+      "dairy": "Dairy & eggs",
+      "healthyFats": "Nuts & oils"
+    },
+    "grocery": {
+      "unlock": "Unlock your grocery list",
+      "total": "Estimated cost for the week",
+      "copy": "Copy list",
+      "copied": "Copied",
+      "estimated": "* Estimated price. Real prices vary by shop and area."
+    },
+    "quota": {
+      "used": "{used} of {limit} plans used this month",
+      "unlimited": "Unlimited plans",
+      "usedUp": "You have used this month’s plans. New plans on {date}.",
+      "usedUpNoDate": "You have used this month’s plans.",
+      "upgrade": "Get unlimited plans with Pro"
+    },
+    "swapMenu": {
+      "title": "Swap for something…",
+      "any": "Just different",
+      "protein": "Another protein",
+      "cheaper": "Cheaper",
+      "quicker": "Quicker to make",
+      "working": "Finding a new meal…",
+      "swapped": "Swapped"
+    },
+    "feedback": {
+      "like": "I like this meal",
+      "dislike": "I don’t like this meal",
+      "whyLike": "What did you like?",
+      "whyDislike": "What was wrong?",
+      "learns": "Your next plans learn from this.",
+      "reasons": {
+        "tasty": "Tasty",
+        "filling": "Filling",
+        "easy": "Easy to make",
+        "good_value": "Good value",
+        "not_tasty": "Not tasty",
+        "too_much": "Too much food",
+        "too_little": "Not enough",
+        "hard_to_cook": "Hard to cook",
+        "too_expensive": "Too expensive",
+        "not_available": "Hard to find"
+      },
+      "weekTitle": "How was this week’s plan?",
+      "weekSub": "Rate it so your next plan fits you better.",
+      "stars": "{count, plural, one {# star} other {# stars}}",
+      "commentPlaceholder": "Anything to change next time? (optional)",
+      "send": "Send rating",
+      "update": "Update rating",
+      "thanks": "Thanks! We’ll use it next time."
+    }
+  },
+  "upgrade": {
+    "title": "SolidFit Pro",
+    "subtitle": "Everything your coach can do for you.",
+    "close": "Close",
+    "pro": "Pro",
+    "unlock": "Unlock with Pro",
+    "comingSoon": "Coming soon",
+    "featureLocked": "{feature} is included in Pro.",
+    "unlimited": "Unlimited",
+    "perMonth": "{count} per month",
+    "perDay": "{count} per day",
+    "freeGets": "Free: {amount}",
+    "per": "for {days} days",
+    "cta": "Upgrade",
+    "soon": "Payment by InstaPay is coming very soon.",
+    "viaInstapay": "Pay with InstaPay. No card needed.",
+    "save": "Save {percent}%"
+  },
+  "checkout": {
+    "title": "Get {plan}",
+    "subtitle": "Pay with InstaPay in two quick steps. No card, no automatic renewal.",
+    "renewTitle": "Renew Pro",
+    "renewSub": "The new month is added after your current end date ({date}).",
+    "forDays": "for {days} days",
+    "step1": "Send {amount} with InstaPay",
+    "step2": "Upload the receipt",
+    "address": "InstaPay address",
+    "phone": "Or the mobile number",
+    "amount": "Amount (EGP)",
+    "reference": "Your code: write it in the transfer note",
+    "referenceHelp": "The code helps us find your transfer quickly. If you forgot it, that's okay: send the receipt anyway.",
+    "accountName": "The account name you'll see: {name}",
+    "openInstapay": "Open InstaPay",
+    "copy": "Copy",
+    "copied": "Copied",
+    "dropHere": "Tap to choose the screenshot, or drop it here",
+    "fileHint": "JPG, PNG or WEBP, up to 5 MB",
+    "changeImage": "Change image",
+    "receiptAlt": "Your transfer screenshot",
+    "senderName": "Name on the sending account",
+    "senderNamePh": "As it appears in InstaPay",
+    "senderAccount": "Your InstaPay address or phone",
+    "optional": "optional",
+    "submit": "Send for review",
+    "reviewPromise": "We check every payment by hand, usually within {hours} hours.",
+    "waitingTitle": "We got your receipt",
+    "waitingSub": "We'll check the transfer and switch on Pro, usually within {hours} hours. You can keep using SolidFit meanwhile.",
+    "sentAt": "Sent",
+    "cancel": "I sent it by mistake, cancel",
+    "pausedTitle": "Payments are paused for a moment",
+    "pausedSub": "Please check back later. Your current plan keeps working as usual.",
+    "rejectedTitle": "We couldn't confirm your last payment",
+    "rejectedSub": "If you did transfer the money, send a clearer screenshot and we'll check again.",
+    "approvedTitle": "Welcome to Pro!",
+    "approvedSub": "Your payment is confirmed. All Pro features are unlocked.",
+    "tryAgain": "Send the receipt again",
+    "dismiss": "Dismiss",
+    "history": "Your payments",
+    "status": {
+      "pending": "Under review",
+      "approved": "Approved",
+      "rejected": "Not accepted",
+      "cancelled": "Cancelled"
+    },
+    "errors": {
+      "type": "Please choose a JPG, PNG or WEBP image.",
+      "size": "The image is larger than 5 MB.",
+      "generic": "Something went wrong. Please try again."
+    },
+    "pickLength": "Choose how long",
+    "save": "Save {percent}%",
+    "perMonth": "{price} a month"
+  },
+  "landing": {
+    "how": {
+      "eyebrow": "How it works",
+      "title": "From your phone number to your plan in minutes",
+      "steps": [
+        {
+          "title": "Log in with your phone",
+          "body": "A code on WhatsApp or SMS. No passwords to remember."
+        },
+        {
+          "title": "Tell us about you",
+          "body": "Your goal, InBody numbers if you have them, foods you like and your monthly food budget."
+        },
+        {
+          "title": "Get your 7-day plan",
+          "body": "Meals with exact grams, calories and protein, built around your targets and budget."
+        },
+        {
+          "title": "Shop, eat, repeat",
+          "body": "Use the grocery list, follow the plan and build a fresh one whenever you need."
+        }
+      ]
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything a good coach would do",
+      "subtitle": "Nutrition science, the food you like and real prices, in one simple app.",
+      "soon": "Coming soon",
+      "ai": {
+        "title": "AI meal plans",
+        "body": "Seven days of meals that hit your calories and protein, using foods you chose.",
+        "item1": "Breakfast · 520 kcal",
+        "item2": "Lunch · 760 kcal",
+        "item3": "Dinner · 610 kcal"
+      },
+      "budget": {
+        "title": "Fits your budget",
+        "body": "Every meal is priced in EGP, so the plan stays inside what you can spend.",
+        "label": "Weekly cost vs budget"
+      },
+      "grocery": {
+        "title": "Grocery list",
+        "body": "The whole week's shopping, rounded to amounts you can actually buy.",
+        "item1": "Chicken breast · 1.5 kg",
+        "item2": "Eggs · 30",
+        "item3": "Rice · 1 kg",
+        "item4": "Greek yogurt · 7"
+      },
+      "inbody": {
+        "title": "InBody tracking",
+        "body": "Add your scan results and watch muscle and fat change over time."
+      },
+      "bilingual": {
+        "title": "Arabic & English",
+        "body": "Switch any time. Everything, including your plan, follows your language."
+      },
+      "coach": {
+        "title": "Coach chat & workouts",
+        "body": "Ask questions any time and get training that matches your plan.",
+        "q": "Can I swap rice for potatoes?",
+        "a": "Yes: 250 g potato instead of 120 g rice keeps the same carbs."
+      }
+    },
+    "facts": {
+      "title": "Made for YOU, from day one",
+      "foods": "local & everyday foods",
+      "days": "day plans",
+      "languages": "languages",
+      "start": "to start"
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Start free. Pick the Pro length that suits you.",
+      "subtitle": "Monthly, 6 months or a full year. No card and no automatic renewal: you pay with InstaPay only when you choose.",
+      "free": "Free",
+      "perDays": "/ {days} days",
+      "forever": "forever",
+      "ctaFree": "Start free",
+      "ctaPro": "Get Pro",
+      "unlimited": "Unlimited",
+      "perMonth": "{count} / month",
+      "perDay": "{count} / day",
+      "note": "Pay with InstaPay · Activated within hours · Cancel any time by simply not renewing",
+      "bestValue": "Best value",
+      "save": "Save {percent}%",
+      "perMonthEq": "{price} a month",
+      "compare": "What you get"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions people ask",
+      "items": [
+        {
+          "q": "Is SolidFit really free?",
+          "a": "Yes. The Free plan gives you your daily targets and 2 meal plans every month, with no card and no time limit. Pro adds unlimited plans, costs and the grocery list, and more."
+        },
+        {
+          "q": "How is my plan made?",
+          "a": "We calculate your calories and macros from your body, goal and activity, then build meals from the foods you picked and price them against your budget. Every plan is checked by our own rules before you see it."
+        },
+        {
+          "q": "Do I need an InBody scan?",
+          "a": "No. It helps us be more accurate, but your weight, height and age are enough to start. You can add scans later."
+        },
+        {
+          "q": "How do I pay for Pro?",
+          "a": "With InstaPay. Send the amount from your bank app, upload the screenshot, and we switch on Pro after checking it, usually within a few hours."
+        },
+        {
+          "q": "Will I be charged automatically?",
+          "a": "Never. Every month, 6 months or year is a separate payment you choose to make. When it ends and you don't renew, you simply go back to Free."
+        },
+        {
+          "q": "Is this medical advice?",
+          "a": "No. SolidFit gives general fitness and nutrition guidance. If you have a medical condition, are pregnant or take medication, talk to your doctor first."
+        },
+        {
+          "q": "Is my data safe?",
+          "a": "Your data is used only to build your plans. We don't sell it, and you can delete your account at any time."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Your plan is a few minutes away",
+      "subtitle": "Free to start. Arabic or English. Built around your food and your budget.",
+      "button": "Build my free plan"
+    },
+    "goals": {
+      "eyebrow": "Made for YOU",
+      "title": "Whatever your goal, your plan is built around you",
+      "subtitle": "Your body, your goal, your food and your budget. Nothing generic.",
+      "lose": {
+        "title": "Lose fat",
+        "body": "A steady calorie deficit with enough protein to keep your muscle."
+      },
+      "muscle": {
+        "title": "Build muscle",
+        "body": "More protein and the right surplus to grow, not just gain weight."
+      },
+      "maintain": {
+        "title": "Stay in shape",
+        "body": "Eat well at your current weight and keep your energy up."
+      },
+      "health": {
+        "title": "Eat healthier",
+        "body": "Balanced meals from simple food, with medical safety checks built in."
+      }
+    }
+  },
+  "coach": {
+    "title": "Your AI coach",
+    "subtitle": "Ask anything about your food, training and progress.",
+    "clear": "Clear chat",
+    "emptyTitle": "Hi! I know your plan and your targets.",
+    "emptySub": "Ask me in Arabic or English. Here are some ideas to start:",
+    "starters": {
+      "night": "Can I eat late at night and still lose fat?",
+      "protein": "How can I get more protein on a small budget?",
+      "plateau": "My weight hasn’t moved for two weeks. What should I change?",
+      "cheap": "What is a cheap, healthy snack I can buy in Egypt?"
+    },
+    "placeholder": "Ask your coach…",
+    "send": "Send",
+    "disclaimer": "General advice, not medical advice.",
+    "left": "{count, plural, one {# message left today} other {{left} messages left today}}",
+    "usedUp": "No messages left today. More on {time}.",
+    "more": "Get more with Pro"
+  },
+  "workouts": {
+    "title": "My workouts",
+    "subtitle": "A weekly training plan made for your goal, your days and your equipment.",
+    "summary": "{days} days a week · {place}",
+    "places": {
+      "home": "at home",
+      "gym": "at the gym"
+    },
+    "build": "Build my workout plan",
+    "rebuild": "New plan",
+    "building": "Building your workouts…",
+    "buildingSub": "Picking the right exercises for your goal and equipment.",
+    "emptyTitle": "Your personal workout plan",
+    "emptySub": "Uses your goal, training days, place and health answers from your profile.",
+    "failed": "We couldn’t build your plan. Please try again.",
+    "unlock": "Unlock personal workouts",
+    "day": "Day {n}",
+    "progress": "{done} of {total} done",
+    "markDone": "Mark as done",
+    "how": "How to do it",
+    "sets": "{n} sets",
+    "reps": "{n} reps",
+    "repsRange": "{min}–{max} reps",
+    "seconds": "{n} sec",
+    "minutes": "{count, plural, one {# min} other {{n} min}}",
+    "rest": "rest {n}s",
+    "muscles": {
+      "chest": "Chest",
+      "back": "Back",
+      "shoulders": "Shoulders",
+      "legs": "Legs",
+      "glutes": "Glutes",
+      "arms": "Arms",
+      "core": "Core",
+      "cardio": "Cardio"
+    },
+    "disclaimer": "Warm up first and stop if anything hurts. Check with a doctor before starting if you have a health condition."
+  }
+}

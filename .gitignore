@@ -1,0 +1,10 @@
+.env
+docker/certbot/
+docker/backups/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Marketing assets (kept locally, not in git)
+marketing/

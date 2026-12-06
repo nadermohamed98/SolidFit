@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* SolidFit design tokens: "Volt" palette — energetic lime + fresh teal on near-black, orange for energy/calories.
+   Lime is bright, so text on primary surfaces uses --color-on-primary (dark), never white. */
+@theme {
+  --color-bg: #0a0d0b;
+  --color-surface: #111612;
+  --color-card: #182019;
+  --color-border: #263027;
+  --color-fg: #f3f7f1;
+  --color-muted: #8a978c;
+  --color-subtle: #c8d2c9;
+
+  --color-primary: #a3e635;
+  --color-primary-light: #bef264;
+  --color-primary-dark: #65a30d;
+  --color-on-primary: #0a0d0b;
+  --color-secondary: #2dd4bf;
+  --color-accent: #fb923c;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+
+  --font-sans: var(--font-inter), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-gradient: gradient 8s ease infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee 40s linear infinite reverse;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes shimmer {
+    to { transform: translateX(100%); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+}
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+html[dir="rtl"] body { font-family: var(--font-arabic); }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+@layer components {
+  .text-gradient {
+    background-image: linear-gradient(90deg, var(--color-primary-light), var(--color-secondary), var(--color-accent));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-gradient);
+  }
+  .glass {
+    background: color-mix(in oklab, var(--color-surface) 70%, transparent);
+    backdrop-filter: blur(14px);
+    border: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
+  }
+}
+
+/* Skeleton placeholders: a soft light sweeps across each block. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--color-border) 55%, transparent);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-primary) 14%, transparent), color-mix(in oklab, white 8%, transparent), transparent);
+  animation: skeleton-sweep 1.5s ease-in-out infinite;
+}
+[dir="rtl"] .skeleton::after { animation-direction: reverse; }
+@keyframes skeleton-sweep { to { transform: translateX(100%); } }
+.skeleton-in { animation: skeleton-in 300ms ease-out both; }
+@keyframes skeleton-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Top page loader: a flowing gradient bar with a glowing head. */
+.route-bar {
+  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary), var(--color-secondary), var(--color-primary-light), var(--color-primary));
+  background-size: 300% 100%;
+  animation: route-flow 1.2s linear infinite;
+  box-shadow: 0 0 12px var(--color-primary), 0 0 4px var(--color-secondary);
+}
+@keyframes route-flow { to { background-position: -300% 0; } }
+.route-head {
+  background: radial-gradient(circle, white 0%, var(--color-primary-light) 35%, transparent 70%);
+  animation: route-pulse 0.9s ease-in-out infinite;
+}
+@keyframes route-pulse { 50% { opacity: 0.55; transform: translateY(-50%) scale(0.8); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
