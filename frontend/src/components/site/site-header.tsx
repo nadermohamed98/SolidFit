@@ -38,10 +38,11 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-8 text-sm text-subtle md:flex">
-          <a href="#how" className="hover:text-fg">{t("how")}</a>
-          <a href="#features" className="hover:text-fg">{t("features")}</a>
-          <a href="#pricing" className="hover:text-fg">{t("pricing")}</a>
-          <a href="#faq" className="hover:text-fg">{t("faq")}</a>
+          <Link href="/#how" className="hover:text-fg">{t("how")}</Link>
+          <Link href="/#features" className="hover:text-fg">{t("features")}</Link>
+          <Link href="/#pricing" className="hover:text-fg">{t("pricing")}</Link>
+          <Link href="/coaches" className="hover:text-fg">{t("coaches")}</Link>
+          <Link href="/#faq" className="hover:text-fg">{t("faq")}</Link>
         </nav>
 
         <div className="flex items-center gap-3 text-sm">

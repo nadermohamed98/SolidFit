@@ -73,8 +73,9 @@ return [
     'users' => [
         'label' => 'Member', 'plural' => 'Members',
         'sections' => ['account' => 'Account', 'plan' => 'Plan', 'profile' => 'Profile', 'inbody' => 'Latest InBody', 'health' => 'Health check', 'foods' => 'Food preferences'],
-        'grant_pro' => 'Grant Pro', 'grant_help' => 'If the member is already Pro, the days are added after the current period ends.',
-        'granted' => ':name is Pro until :date.',
+        'grant_pro' => 'Grant a plan', 'grant_help' => 'Same plan: the days are added after the current period ends. A different plan (e.g. Pro to a coach tier) starts now, and the unused days of the old plan are carried over by value.',
+        'plan' => 'Plan',
+        'granted' => ':name has :plan until :date.',
         'revoke_pro' => 'Remove Pro', 'revoke_confirm' => 'The member goes back to Free immediately.', 'revoked' => 'Pro removed.',
         'suspend' => 'Suspend', 'suspend_confirm' => 'The member is logged out and can’t log in until reactivated.', 'suspended' => 'Member suspended.',
         'reactivate' => 'Reactivate', 'reactivated' => 'Member reactivated.',
@@ -165,6 +166,14 @@ return [
         'patterns' => ['squat' => 'Squat', 'wall_sit' => 'Wall sit', 'lunge' => 'Lunge / step-up', 'hinge' => 'Hip hinge (deadlift)', 'pushup' => 'Push-up', 'bench_press' => 'Lying press', 'row' => 'Bent-over row', 'pullup' => 'Pull-up / pulldown', 'overhead_press' => 'Overhead press', 'lateral_raise' => 'Side raise (front view)', 'curl' => 'Biceps curl', 'triceps' => 'Triceps extension', 'plank' => 'Plank', 'superman' => 'Superman (face down)', 'all_fours' => 'On all fours (bird dog)', 'donkey_kick' => 'Donkey kick', 'climber' => 'Mountain climber', 'crunch' => 'Crunch', 'leg_raise' => 'Lying leg raise', 'bridge' => 'Glute bridge', 'leg_extension' => 'Seated leg machine', 'calf_raise' => 'Calf raise', 'jumping_jack' => 'Jumping jack', 'high_knees' => 'High knees', 'walk' => 'Walking', 'bike' => 'Bike'],
         'pattern_help' => 'The moving figure members see for this exercise.',
         'levels' => ['beginner' => 'Beginner', 'intermediate' => 'Intermediate', 'advanced' => 'Advanced'],
+    ],
+
+    'teams' => [
+        'label' => 'Team', 'plural' => 'Coach teams',
+        'f' => ['name' => 'Team', 'coach' => 'Coach', 'players' => 'Players', 'plan' => 'Coach plan', 'ai_cost' => 'AI this month', 'created' => 'Created', 'sport' => 'Sport'],
+        'coach_total' => 'coach total :used / :limit',
+        'expired' => 'Ended',
+        'ai_cost_help' => 'AI used on this coach’s players this month (all their teams).',
     ],
 
     'feedback' => [

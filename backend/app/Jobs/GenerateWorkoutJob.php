@@ -3,6 +3,7 @@
 namespace App\Jobs;
 
 use App\Models\WorkoutPlan;
+use App\Services\Team\TeamContext;
 use App\Services\Workout\WorkoutGenerator;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -23,6 +24,10 @@ class GenerateWorkoutJob implements ShouldQueue
     {
         $plan = WorkoutPlan::find($this->workoutPlanId);
         if ($plan && $plan->isActive()) {
+            // A coach's suggestion for a player: AI cost goes to the coach.
+            if ($plan->isCoachSuggestion() && $plan->createdBy) {
+                app(TeamContext::class)->actFor($plan->createdBy, $plan->user);
+            }
             $generator->generate($plan);
         }
     }

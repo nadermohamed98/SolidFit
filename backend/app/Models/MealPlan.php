@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SuggestedByCoach;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,8 +18,10 @@ class MealPlan extends Model
 
     public const STATUS_FAILED = 'failed';
 
+    use SuggestedByCoach;
+
     protected $fillable = [
-        'status', 'targets', 'inputs', 'provider', 'model', 'days', 'est_weekly_cost_egp', 'attempts', 'error',
+        'created_by_id', 'confirmed_at', 'status', 'targets', 'inputs', 'provider', 'model', 'days', 'est_weekly_cost_egp', 'attempts', 'error',
         'started_at', 'completed_at',
     ];
 
@@ -30,6 +33,7 @@ class MealPlan extends Model
             'est_weekly_cost_egp' => 'float',
             'started_at' => 'datetime',
             'completed_at' => 'datetime',
+            'confirmed_at' => 'datetime',
         ];
     }
 

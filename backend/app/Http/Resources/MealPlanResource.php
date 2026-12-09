@@ -24,6 +24,11 @@ class MealPlanResource extends JsonResource
         return [
             'id' => $this->id,
             'status' => $this->status,
+            // Coach Bundle: a coach's suggestion for a player, hidden from the player until confirmed.
+            'by_coach' => $this->isCoachSuggestion(),
+            'awaiting_confirmation' => $this->awaitingConfirmation(),
+            'confirmed_at' => $this->confirmed_at?->toIso8601String(),
+            'coach_name' => $this->isCoachSuggestion() ? $this->createdBy?->name : null,
             'error' => $this->error,
             'targets' => $this->targets,
             'costs_locked' => ! $costs,
@@ -38,6 +43,7 @@ class MealPlanResource extends JsonResource
             'days' => $this->whenLoaded('planDays', fn () => $this->planDays->map(function (MealPlanDay $day) use ($ar, $costs) {
                 $meals = $day->meals->map(function (Meal $meal) use ($ar, $costs) {
                     $items = $meal->items->map(fn (MealItem $i) => [
+                        'id' => $i->id,
                         'food_id' => $i->food_id,
                         'name' => $i->food?->name($ar ? 'ar' : 'en'),
                         'category' => $i->food?->category,

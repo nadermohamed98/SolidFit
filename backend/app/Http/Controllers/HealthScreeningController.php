@@ -19,7 +19,7 @@ class HealthScreeningController extends Controller
         ];
         $data = $request->validate($rules);
 
-        $user = $request->user();
+        $user = $this->subject($request);
         $acknowledged = (bool) ($data['consult_acknowledged'] ?? false);
         unset($data['consult_acknowledged']);
 

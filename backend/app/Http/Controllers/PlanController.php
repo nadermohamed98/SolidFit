@@ -14,13 +14,18 @@ class PlanController extends Controller
     {
         $locale = app()->getLocale();
 
-        $plans = Plan::active()->with(['features', 'prices' => fn ($q) => $q->active()])->orderBy('sort')->get()->map(fn (Plan $plan) => [
+        // Coach-only features (scope team/player) are listed with the coach plans, not on the member plans.
+        $memberFeatures = collect(config('features'))->filter(fn (array $def) => ! isset($def['scope']));
+        $all = Plan::active()->with(['features', 'prices' => fn ($q) => $q->active()])->orderBy('sort')->get();
+        [$coachPlans, $memberPlans] = $all->partition(fn (Plan $plan) => $plan->isCoach());
+
+        $plans = $memberPlans->values()->map(fn (Plan $plan) => [
             'key' => $plan->key,
             'name' => $plan->name($locale),
             'description' => $plan->description($locale),
             // Free has none; paid plans list each length (monthly, 6 months, yearly) with its price.
             'prices' => PlanPrice::forDisplay($plan->prices, $locale),
-            'features' => collect(config('features'))->map(function (array $def, string $key) use ($plan) {
+            'features' => $memberFeatures->map(function (array $def, string $key) use ($plan) {
                 /** @var PlanFeature|null $f */
                 $f = $plan->feature($key);
 
@@ -34,8 +39,21 @@ class PlanController extends Controller
 
         return response()->json([
             'plans' => $plans,
+            // Coach Bundle tiers ("Are you a coach?"): team size, monthly price and the per-player allowance.
+            'coach_plans' => $coachPlans->values()->map(fn (Plan $plan) => [
+                'key' => $plan->key,
+                'name' => $plan->name($locale),
+                'description' => $plan->description($locale),
+                'prices' => PlanPrice::forDisplay($plan->prices, $locale),
+                'players' => $plan->feature('team_players')?->limit,
+                'per_player' => [
+                    'meal_plans' => $plan->feature('player_meal_plans')?->enabled ? $plan->feature('player_meal_plans')->limit : 0,
+                    'inbody' => $plan->feature('player_inbody')?->enabled ? $plan->feature('player_inbody')->limit : 0,
+                    'workouts' => $plan->feature('player_workouts')?->enabled ? $plan->feature('player_workouts')->limit : 0,
+                ],
+            ]),
             // Labels for every feature, so the frontend can list them without its own copy.
-            'features' => collect(config('features'))->map(fn (array $def) => [
+            'features' => $memberFeatures->map(fn (array $def) => [
                 'type' => $def['type'],
                 'label' => $def['label'][$locale],
                 'description' => $def['description'][$locale],

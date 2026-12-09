@@ -4,6 +4,7 @@ namespace App\Services\Ai;
 
 use App\Models\AiUsage;
 use App\Models\User;
+use App\Services\Team\TeamContext;
 use App\Settings\AiSettings;
 use Prism\Prism\Enums\FinishReason;
 use Prism\Prism\Facades\Prism;
@@ -230,8 +231,12 @@ class AiService
             + $cacheWrite * $inPrice * 1.25
             + $out * $outPrice) / 1_000_000;
 
+        $billTo = app(TeamContext::class)->billTo();
+
         AiUsage::create([
             'user_id' => $user?->id,
+            // Set when a coach acts on a player: the AI cost belongs to the coach's plan.
+            'billed_to_user_id' => $billTo && $billTo->id !== $user?->id ? $billTo->id : null,
             'feature' => $feature,
             'provider' => $provider,
             'model' => $modelId,

@@ -3,7 +3,7 @@
 import { PlanCardSkeleton, TargetsCardSkeleton } from "@/components/ui/skeleton";
 import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, CalendarDays, Utensils, Wallet } from "lucide-react";
+import { ArrowRight, CalendarDays, Users, Utensils, Wallet } from "lucide-react";
 import { useMe } from "@/lib/auth";
 import { isGenerating, useLatestPlan, useTargets } from "@/lib/plan";
 import { formatEgp, formatNumber } from "@/lib/format";
@@ -32,6 +32,12 @@ export default function Dashboard() {
           <p className="mt-1 text-muted">{t("subtitle")}</p>
         </motion.div>
 
+        {me?.team && (
+          <p className="flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/10 p-4 text-sm">
+            <Users className="size-5 shrink-0 text-primary-light" />
+            {t("byCoach", { coach: me.team.coach_name ?? "", team: me.team.name })}
+          </p>
+        )}
         <PaymentNotice />
         {targets.data?.needs_caution && <CautionBanner />}
 

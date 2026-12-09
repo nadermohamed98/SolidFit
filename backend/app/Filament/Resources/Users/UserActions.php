@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\Billing\EntitlementService;
 use App\Support\Phone;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
@@ -31,6 +32,13 @@ class UserActions
             ->visible(fn (User $record) => ! $record->isAdmin())
             ->modalDescription(__('admin.users.grant_help'))
             ->schema([
+                // Pro, or a Coach Bundle tier.
+                Select::make('plan')
+                    ->label(__('admin.users.plan'))
+                    ->options(fn () => Plan::active()->where('key', '!=', Plan::FREE)->orderBy('sort')->get()->mapWithKeys(fn (Plan $p) => [$p->key => $p->name()])->all())
+                    ->default(Plan::PRO)
+                    ->required()
+                    ->native(false),
                 TextInput::make('days')
                     ->label(__('admin.f.days'))
                     ->numeric()->integer()->required()->minValue(1)->maxValue(366)
@@ -38,10 +46,12 @@ class UserActions
                 Textarea::make('notes')->label(__('admin.f.notes'))->rows(2)->maxLength(500),
             ])
             ->action(function (User $record, array $data, EntitlementService $entitlements) {
-                $entitlements->grant($record, Plan::pro(), (int) $data['days'], auth()->user(), $data['notes'] ?? null);
+                $plan = Plan::where('key', $data['plan'] ?? Plan::PRO)->firstOrFail();
+                $entitlements->grant($record, $plan, (int) $data['days'], auth()->user(), $data['notes'] ?? null);
 
                 Notification::make()
                     ->title(__('admin.users.granted', [
+                        'plan' => $plan->name(),
                         'name' => $record->name ?: Phone::display($record->phone),
                         'date' => $entitlements->activeUntil($record)?->locale(app()->getLocale())->translatedFormat('j F Y'),
                     ]))

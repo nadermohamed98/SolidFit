@@ -25,7 +25,7 @@ class FoodPreferenceController extends Controller
             throw ValidationException::withMessages(['like' => __('profile.food_conflict')]);
         }
 
-        $user = $request->user();
+        $user = $this->subject($request);
         DB::transaction(function () use ($user, $data) {
             $user->foodPreferences()->delete();
             foreach (FoodPreference::TYPES as $type) {

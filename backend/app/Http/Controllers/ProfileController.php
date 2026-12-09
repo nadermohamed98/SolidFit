@@ -15,7 +15,7 @@ class ProfileController extends Controller
     /** Everything onboarding collects, so the wizard can resume where the user left off. */
     public function show(Request $request): JsonResponse
     {
-        return response()->json($this->payload($request->user()));
+        return response()->json($this->payload($this->subject($request)));
     }
 
     /** Partial update: each onboarding step sends only its own fields. */
@@ -24,9 +24,9 @@ class ProfileController extends Controller
         $data = $request->validate([
             'name' => ['sometimes', 'required', 'string', 'min:2', 'max:80'],
             'sex' => ['sometimes', 'required', Rule::in(Profile::SEXES)],
-            // Users must be 18+ (Terms). 1920 is a sanity floor.
-            'birthdate' => ['sometimes', 'required', 'date', 'before_or_equal:'.now()->subYears(18)->toDateString(), 'after:1920-01-01'],
-            'height_cm' => ['sometimes', 'required', 'numeric', 'between:120,230'],
+            // Members must be 18+ (Terms). A coach's players can be kids (5+). 1920 is a sanity floor.
+            'birthdate' => ['sometimes', 'required', 'date', 'before_or_equal:'.now()->subYears($this->actingCoach() ? 5 : 18)->toDateString(), 'after:1920-01-01'],
+            'height_cm' => ['sometimes', 'required', 'numeric', 'between:'.($this->actingCoach() ? 90 : 120).',230'],
             'activity_level' => ['sometimes', 'required', Rule::in(Profile::ACTIVITY_LEVELS)],
             'goal' => ['sometimes', 'required', Rule::in(Profile::GOALS)],
             'target_weight_kg' => ['sometimes', 'nullable', 'numeric', 'between:35,250'],
@@ -38,7 +38,7 @@ class ProfileController extends Controller
             'birthdate.before_or_equal' => __('profile.under_18'),
         ]);
 
-        $user = $request->user();
+        $user = $this->subject($request);
 
         if (array_key_exists('name', $data)) {
             $user->update(['name' => $data['name']]);

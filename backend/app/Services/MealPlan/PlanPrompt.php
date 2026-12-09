@@ -6,6 +6,7 @@ use App\Models\Food;
 use App\Models\User;
 use App\Services\Feedback\FeedbackSummary;
 use App\Services\Nutrition\NutritionTargets;
+use App\Services\Team\Athlete;
 use Illuminate\Support\Collection;
 use Prism\Prism\Schema\ArraySchema;
 use Prism\Prism\Schema\EnumSchema;
@@ -66,6 +67,10 @@ class PlanPrompt
             'Liked food ids (prefer these): '.($liked ? implode(', ', $liked) : 'none given'),
             'FORBIDDEN food ids (never use): '.($forbidden ? implode(', ', $forbidden) : 'none'),
         ];
+
+        if ($athlete = Athlete::for($user)) {
+            $lines[] = $athlete->promptBlock()."\nPut more carbohydrate around training (the meal before and the meal after), and keep meals practical for a player's day.";
+        }
 
         if ($health) {
             $conditions = $health->activeFlags();

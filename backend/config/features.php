@@ -5,6 +5,8 @@
 | type: "switch" (on/off) or "quota" (on/off plus a usage limit per period; a null limit means unlimited).
 | safety_cap: hard limit even for "unlimited" plans, so one account can't run up the AI bill.
 | Plan values are stored in plan_features and edited in the admin panel; "defaults" seed them.
+| Coach plans (coach_10/25/50) use the "coach" default when given, otherwise the Pro one.
+| scope: "team" counts across the coach's teams, "player" is a limit per player per period (Coach Bundle).
 */
 
 return [
@@ -55,6 +57,43 @@ return [
         'defaults' => ['free' => [false], 'pro' => [true]],
         'label' => ['en' => 'Rate meals & plans', 'ar' => 'تقييم الوجبات والخطط'],
         'description' => ['en' => 'Tell us what you liked and what you didn’t; your next plans learn from it.', 'ar' => 'قولنا إيه اللي عجبك وإيه اللي ماعجبكش؛ خططك الجاية بتتعلم منه.'],
+    ],
+    // Coach Bundle. The team_players limit of each coach tier is seeded from config/plans.php.
+    'team_players' => [
+        'type' => 'quota',
+        'period' => 'total',
+        'scope' => 'team',
+        'safety_cap' => null,
+        'defaults' => ['free' => [false, 0], 'pro' => [false, 0], 'coach' => [true, 10]],
+        'label' => ['en' => 'Players in your teams', 'ar' => 'اللاعبين في فرقك'],
+        'description' => ['en' => 'How many active players a coach can manage.', 'ar' => 'عدد اللاعبين اللي الكوتش يقدر يدير بياناتهم.'],
+    ],
+    'player_meal_plans' => [
+        'type' => 'quota',
+        'period' => 'month',
+        'scope' => 'player',
+        'safety_cap' => 20,
+        'defaults' => ['free' => [false, 0], 'pro' => [false, 0], 'coach' => [true, 8]],
+        'label' => ['en' => 'Meal plans per player', 'ar' => 'خطط أكل لكل لاعب'],
+        'description' => ['en' => 'AI meal plans a coach can create for each player every month.', 'ar' => 'خطط الأكل اللي الكوتش يقدر يعملها لكل لاعب في الشهر.'],
+    ],
+    'player_inbody' => [
+        'type' => 'quota',
+        'period' => 'month',
+        'scope' => 'player',
+        'safety_cap' => 10,
+        'defaults' => ['free' => [false, 0], 'pro' => [false, 0], 'coach' => [true, 4]],
+        'label' => ['en' => 'InBody scans per player', 'ar' => 'قياسات InBody لكل لاعب'],
+        'description' => ['en' => 'InBody scans a coach can add for each player every month (typed or read from a photo).', 'ar' => 'قياسات InBody اللي الكوتش يقدر يضيفها لكل لاعب في الشهر (كتابة أو من صورة).'],
+    ],
+    'player_workouts' => [
+        'type' => 'quota',
+        'period' => 'month',
+        'scope' => 'player',
+        'safety_cap' => 10,
+        'defaults' => ['free' => [false, 0], 'pro' => [false, 0], 'coach' => [true, 4]],
+        'label' => ['en' => 'Training plans per player', 'ar' => 'برامج تمرين لكل لاعب'],
+        'description' => ['en' => 'AI training plans a coach can create for each player every month.', 'ar' => 'برامج التمرين اللي الكوتش يقدر يعملها لكل لاعب في الشهر.'],
     ],
     'advanced_analytics' => [
         'type' => 'switch',

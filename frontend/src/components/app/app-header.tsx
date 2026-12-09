@@ -3,7 +3,7 @@
 import { startRouteProgress } from "@/components/route-progress";
 import { useLocale, useTranslations } from "next-intl";
 import { motion } from "framer-motion";
-import { Activity, Clock, Crown, Dumbbell, LayoutDashboard, LogOut, MessageCircle, UserRound, Utensils } from "lucide-react";
+import { Activity, Clock, Crown, Dumbbell, LayoutDashboard, LogOut, MessageCircle, UserRound, Users, Utensils } from "lucide-react";
 import { api } from "@/lib/api";
 import { useMe, useSetMe } from "@/lib/auth";
 import { formatNumber } from "@/lib/format";
@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 
 const LINKS = [
   { href: "/app", key: "dashboard", icon: LayoutDashboard },
+  // Coach Bundle only (see `coachOnly` below).
+  { href: "/app/team", key: "team", icon: Users },
   { href: "/app/plan", key: "plan", icon: Utensils },
   { href: "/app/workouts", key: "workouts", icon: Activity },
   { href: "/app/coach", key: "coach", icon: MessageCircle },
@@ -75,6 +77,8 @@ export function AppHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const setMe = useSetMe();
+  const { data: me } = useMe();
+  const links = LINKS.filter((l) => l.key !== "team" || !!me?.coach);
 
   async function logout() {
     await api("/auth/logout", { method: "POST", locale });
@@ -97,8 +101,8 @@ export function AppHeader() {
         </div>
 
         <nav className="flex items-center gap-1 rounded-full border border-border/60 bg-surface/60 p-1">
-          {LINKS.map(({ href, key, icon: Icon }) => {
-            const active = pathname === href;
+          {links.map(({ href, key, icon: Icon }) => {
+            const active = href === "/app/team" ? pathname.startsWith(href) : pathname === href;
             return (
               <Link
                 key={href}

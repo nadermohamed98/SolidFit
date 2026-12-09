@@ -119,6 +119,24 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(CoachMessage::class);
     }
 
+    /** Teams this user coaches (Coach Bundle). */
+    public function coachedTeams(): HasMany
+    {
+        return $this->hasMany(Team::class, 'coach_id');
+    }
+
+    /** Active memberships of this user as a player in a coach's team. */
+    public function teamMemberships(): HasMany
+    {
+        return $this->hasMany(TeamPlayer::class, 'player_id')->whereNull('removed_at');
+    }
+
+    /** The team this player currently plays for (the most recent one if several). */
+    public function currentTeam(): ?Team
+    {
+        return $this->teamMemberships()->latest('added_at')->with('team.coach')->first()?->team;
+    }
+
     public function isOnboarded(): bool
     {
         return $this->profile?->onboarding_completed_at !== null;

@@ -9,7 +9,8 @@
       "onboarding": "Your profile",
       "upgrade": "Upgrade to Pro",
       "coach": "AI coach",
-      "workouts": "My workouts"
+      "workouts": "My workouts",
+      "team": "My team"
     }
   },
   "nav": {
@@ -18,7 +19,8 @@
     "faq": "FAQ",
     "login": "Log in",
     "start": "Start free",
-    "how": "How it works"
+    "how": "How it works",
+    "coaches": "For coaches"
   },
   "hero": {
     "badge": "AI coach · Made for YOU",
@@ -47,6 +49,48 @@
       "chipProtein": "Protein a day",
       "chipInbody": "InBody tracked",
       "chipInbodySub": "Body fat trending down"
+    },
+    "carousel": {
+      "label": "What SolidFit does",
+      "slide": "Slide {n} of {total}",
+      "prev": "Previous slide",
+      "next": "Next slide",
+      "tab": {
+        "members": "For you",
+        "coaches": "For coaches"
+      }
+    },
+    "coach": {
+      "badge": "New · Coach Bundle",
+      "title": "Coach a whole team?",
+      "titleAccent": "Plan every player in minutes.",
+      "subtitle": "Add your players and their InBody. SolidFit suggests a meal plan and training for each one, built around their sport. You review, adjust and confirm.",
+      "points": {
+        "kids": "Safe for kids",
+        "noLogin": "No player login needed",
+        "review": "You confirm every plan"
+      },
+      "cta": "Explore the Coach Bundle",
+      "ctaSecondary": "See team plans",
+      "chipConfirm": "Plan ready to confirm",
+      "chipConfirmSub": "AI suggestion · you decide",
+      "chipQuota": "{meals} meal plans · {inbody} InBody",
+      "chipQuotaSub": "per player, every month",
+      "preview": {
+        "team": "U14 · Football",
+        "count": "{n}/{limit} players",
+        "p1": "Youssef",
+        "p1meta": "Winger · 13 yrs",
+        "p2": "Omar",
+        "p2meta": "Striker · 14 yrs",
+        "p3": "Malak",
+        "p3meta": "Midfield · 13 yrs",
+        "flag": {
+          "ready": "Confirmed",
+          "waiting": "To review",
+          "inbody": "InBody due"
+        }
+      }
     }
   },
   "footer": {
@@ -288,7 +332,8 @@
     "reviewing": "Payment under review",
     "renew": "Renew Pro",
     "coach": "Coach",
-    "workouts": "Workouts"
+    "workouts": "Workouts",
+    "team": "Team"
   },
   "dashboard": {
     "hello": "Hi {name} 👋",
@@ -328,7 +373,8 @@
     "weeklyCost": "Estimated weekly cost",
     "viewPlan": "Open my plan",
     "noPlan": "Let’s build your first plan",
-    "noPlanSub": "Our AI coach builds 7 days of meals that hit your targets, using foods you like and within your budget."
+    "noPlanSub": "Our AI coach builds 7 days of meals that hit your targets, using foods you like and within your budget.",
+    "byCoach": "Your coach {coach} ({team}) prepares your meal plan and training."
   },
   "plan": {
     "build": "Build my plan",
@@ -467,7 +513,8 @@
     "cta": "Upgrade",
     "soon": "Payment by InstaPay is coming very soon.",
     "viaInstapay": "Pay with InstaPay. No card needed.",
-    "save": "Save {percent}%"
+    "save": "Save {percent}%",
+    "areYouCoach": "Are you a coach? See the Coach Bundle →"
   },
   "checkout": {
     "title": "Get {plan}",
@@ -610,7 +657,13 @@
       "bestValue": "Best value",
       "save": "Save {percent}%",
       "perMonthEq": "{price} a month",
-      "compare": "What you get"
+      "compare": "What you get",
+      "coach": {
+        "title": "Are you a coach?",
+        "body": "Manage your whole team: each player's InBody, AI-suggested meal plans and training that you review and confirm. Kids included, no player login needed.",
+        "from": "From {price} a month",
+        "cta": "See the Coach Bundle"
+      }
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -729,5 +782,270 @@
       "cardio": "Cardio"
     },
     "disclaimer": "Warm up first and stop if anything hurts. Check with a doctor before starting if you have a health condition."
+  },
+  "coaches": {
+    "meta": {
+      "title": "Coach Bundle · SolidFit for sports coaches",
+      "description": "Nutrition and training for your whole team. Add players, enter their InBody, get AI-suggested plans you review and confirm. For any sport, kids included."
+    },
+    "hero": {
+      "badge": "For coaches of any sport",
+      "title": "Your whole team.",
+      "accent": "One place for food and training.",
+      "subtitle": "Add your players, enter their InBody, and SolidFit suggests a meal plan and a training plan for each one, built around their sport. You review, adjust and confirm. Players don't need an account.",
+      "cta": "See the plans",
+      "personal": "Just for me"
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "Four steps, then follow the progress",
+      "subtitle": "Keep it simple: you stay in charge of every plan.",
+      "team": {
+        "title": "Create a team",
+        "body": "Name it and pick the sport and the season phase: off-season, pre-season or in season."
+      },
+      "player": {
+        "title": "Add a player",
+        "body": "Name, age, height and goal. A phone number is optional, for adults who want to see their plan."
+      },
+      "inbody": {
+        "title": "Enter the InBody",
+        "body": "Type the numbers, or snap a photo of the report and we read it for you."
+      },
+      "plan": {
+        "title": "Review and confirm",
+        "body": "The AI suggests a meal plan and training for the sport. Adjust portions or exercises, then confirm."
+      }
+    },
+    "included": {
+      "eyebrow": "What's included",
+      "title": "Built for coaches, safe for kids",
+      "ai": {
+        "title": "AI suggestions for each player",
+        "body": "Calories, protein and meals from Egyptian food, plus training that fits the sport and the season."
+      },
+      "review": {
+        "title": "Nothing goes out without you",
+        "body": "Every plan waits for your confirmation. Change grams, foods, sets, reps or rest first."
+      },
+      "progress": {
+        "title": "Progress at a glance",
+        "body": "Weight, muscle and body fat over time for each player, with alerts when an InBody is overdue."
+      },
+      "kids": {
+        "title": "Made for youth teams too",
+        "body": "Under 18s never get a calorie deficit or supplements, and train with bodyweight and technique work."
+      },
+      "perPlayer": "Each player gets",
+      "mealPlans": "meal plans",
+      "inbody": "InBody scans",
+      "workouts": "training plans",
+      "perMonth": "every month, per player · your own Pro account included"
+    },
+    "tiers": {
+      "eyebrow": "Monthly plans",
+      "title": "Pick your team size",
+      "subtitle": "Paid monthly by InstaPay. Switch to a bigger team any time.",
+      "popular": "Most popular",
+      "upTo": "{count, plural, one {Up to # player} other {Up to {players} players}}",
+      "perMonth": "per month",
+      "perPlayer": "about {price} per player",
+      "featureMeals": "{count, plural, one {# meal plan} other {{n} meal plans}} per player a month",
+      "featureInbody": "{count, plural, one {# InBody} other {{n} InBody scans}} per player a month",
+      "featureWorkouts": "{count, plural, one {# training plan} other {{n} training plans}} per player a month",
+      "featurePro": "Everything in Pro for yourself",
+      "cta": "Subscribe",
+      "note": "If your plan ends, your teams stay saved but read-only until you renew."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions coaches ask",
+      "kids": {
+        "q": "Is it safe for kids?",
+        "a": "Yes. Players under 18 always eat at maintenance or above (no dieting), get no supplements, and train with bodyweight and technique only. You still confirm everything."
+      },
+      "login": {
+        "q": "Do my players need to sign up?",
+        "a": "No. You manage everything. If you add an adult's phone number, they can log in with it to see the plans you confirmed."
+      },
+      "edit": {
+        "q": "Can I change what the AI suggests?",
+        "a": "Yes: change portions, swap or add foods, rename meals, replace exercises and set sets, reps and rest. Then confirm."
+      },
+      "limits": {
+        "q": "What are the monthly allowances?",
+        "a": "Each player has a number of meal plans, InBody scans and training plans per month (shown on each plan). They reset at the start of every month."
+      },
+      "expired": {
+        "q": "What happens if I don't renew?",
+        "a": "Nothing is deleted. Your team list stays visible, but player pages and new plans are locked until you renew."
+      },
+      "sports": {
+        "q": "Which sports?",
+        "a": "Football, basketball, handball, volleyball, swimming, athletics, combat sports, racket sports, gym and more. The plans adapt to how demanding the sport is."
+      }
+    }
+  },
+  "team": {
+    "title": "My team",
+    "until": "until {date}",
+    "players": "Players",
+    "perPlayerMonth": "Per player each month: {meals} meal plans · {inbody} InBody",
+    "newTeam": "New team",
+    "editTeam": "Edit team",
+    "deleteTeam": "Delete team",
+    "createTeam": "Create team",
+    "addPlayer": "Add player",
+    "addAndContinue": "Add and continue",
+    "teamFull": "Your plan's player limit is reached. Move to a bigger plan to add more.",
+    "noPlayers": "No players yet. Add your first player to get their plans.",
+    "remove": "Remove",
+    "removeConfirm": "Remove from the team?",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saved": "Saved",
+    "optional": "optional",
+    "canLogIn": "Can log in",
+    "managedOnly": "Managed by you",
+    "years": "{count, plural, one {# year} other {{age} years}}",
+    "backToTeam": "Back to my team",
+    "day": "Day {n}",
+    "dayTotal": "Day total: {kcal} kcal · {protein} g protein",
+    "rename": "Rename",
+    "swap": "Suggest another meal",
+    "editGrams": "Change amount",
+    "addFood": "Add food",
+    "pickFood": "Choose a food",
+    "pickExercise": "Choose an exercise",
+    "replace": "Replace",
+    "sets": "Sets",
+    "reps": "Reps",
+    "seconds": "Seconds",
+    "rest": "Rest (s)",
+    "form": {
+      "teamName": "Team name",
+      "teamNameHint": "e.g. Under 14",
+      "sport": "Sport",
+      "phase": "Season phase",
+      "name": "Player name",
+      "sex": "Sex",
+      "age": "Age",
+      "height": "Height (cm)",
+      "goal": "Goal",
+      "position": "Position",
+      "positionHint": "e.g. Winger",
+      "phone": "Phone number",
+      "phoneHint": "Only for adults who want to log in and see their plan.",
+      "kidNote": "Under 18: no calorie deficit and no supplements, training with bodyweight and technique.",
+      "trains": "Trains at",
+      "home": "Home / pitch (bodyweight)",
+      "gym": "Gym"
+    },
+    "sex": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "goals": {
+      "lose_fat": "Lose fat",
+      "maintain": "Stay fit",
+      "build_muscle": "Build muscle",
+      "recomp": "Recomposition"
+    },
+    "metrics": {
+      "weight": "Weight",
+      "muscle": "Muscle",
+      "fat": "Body fat",
+      "visceral": "Visceral fat"
+    },
+    "flags": {
+      "no_recent_inbody": "InBody due",
+      "awaiting_confirmation": "Waiting for you",
+      "no_plan": "No plan yet",
+      "fat_rising": "Fat rising"
+    },
+    "usage": {
+      "meals": "Meals",
+      "inbody": "InBody",
+      "workouts": "Training"
+    },
+    "tabs": {
+      "overview": "Progress",
+      "data": "Data",
+      "nutrition": "Nutrition",
+      "training": "Training"
+    },
+    "scan": {
+      "measured_on": "Date",
+      "weight_kg": "Weight (kg)",
+      "skeletal_muscle_mass_kg": "Muscle mass (kg)",
+      "body_fat_mass_kg": "Fat mass (kg)",
+      "body_fat_percent": "Body fat (%)",
+      "visceral_fat_level": "Visceral fat level"
+    },
+    "targets": {
+      "kcal": "Calories a day",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "weekly": "Food a week",
+      "youth": "Under 18: calories are set for growth and performance, never a deficit.",
+      "preview": "Targets: {kcal} kcal and {protein} g protein a day."
+    },
+    "mealTypes": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Snack"
+    },
+    "meal": {
+      "working": "The AI is preparing a meal plan…",
+      "failed": "The suggestion failed. Try again.",
+      "awaiting": "Suggested meal plan: review it, then confirm",
+      "confirmed": "Confirmed on {date}",
+      "none": "No meal plan yet"
+    },
+    "workout": {
+      "working": "The AI is preparing the training…",
+      "failed": "The suggestion failed. Try again.",
+      "awaiting": "Suggested training: review it, then confirm",
+      "confirmed": "Confirmed on {date}",
+      "none": "No training plan yet"
+    },
+    "player": {
+      "noScans": "No InBody yet. Add one in the Data tab to follow progress.",
+      "needTwo": "Two InBody scans are needed to draw a trend.",
+      "since": "Change since {date}",
+      "mainData": "Main data",
+      "newInbody": "New InBody",
+      "inbodyLeft": "{used}/{limit} this month",
+      "readPhoto": "Read from a photo of the report",
+      "reading": "Reading the report…",
+      "checkValues": "Check the values we read, then save.",
+      "saveScan": "Save InBody",
+      "quota": "{used}/{limit} used this month",
+      "suggest": "Suggest with AI",
+      "newSuggestion": "New suggestion",
+      "confirm": "Confirm",
+      "needInbody": "Add an InBody (Data tab) before asking for a meal plan.",
+      "workoutFor": "{days} days a week · {place}",
+      "notFound": "This player isn't in your teams.",
+      "nextStep": "Next: enter the player's InBody, then ask the AI for a suggested plan."
+    },
+    "expired": {
+      "title": "Your coach plan has ended",
+      "body": "Your teams are saved and read-only. Renew to open player pages and make new plans.",
+      "renew": "Renew"
+    },
+    "noCoachPlan": {
+      "title": "Coach your whole team",
+      "body": "With the Coach Bundle you manage each player's InBody, meals and training in one place.",
+      "cta": "See the Coach Bundle"
+    },
+    "firstTeam": {
+      "title": "Create your first team",
+      "body": "Start with a name and a sport. You can have more than one team."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

@@ -9,6 +9,7 @@ use App\Models\WorkoutPlan;
 use App\Services\Ai\AiException;
 use App\Services\Ai\AiService;
 use App\Services\MealPlan\PlanValidationException;
+use App\Services\Team\Athlete;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -63,7 +64,7 @@ class WorkoutGenerator
             $plan->update(['attempts' => $attempt]);
             try {
                 $raw = $this->ai->structured('personal_workouts', $user, $system,
-                    $this->prompt->user($plan, $user->profile?->sex, $user->profile?->age(), $user->profile?->activity_level ?? 'moderate', $allowed->keys()->all(), $flags, $feedback),
+                    $this->prompt->user($plan, $user->profile?->sex, $user->profile?->age(), $user->profile?->activity_level ?? 'moderate', $allowed->keys()->all(), $flags, $feedback, Athlete::for($user)),
                     $this->prompt->schema());
 
                 return $this->save($plan, $this->assemble($raw, $allowed, $plan->days_per_week));

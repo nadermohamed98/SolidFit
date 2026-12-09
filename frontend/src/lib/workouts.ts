@@ -34,6 +34,10 @@ export type WorkoutPlan = {
   created_at: string;
   completed_at: string | null;
   days?: WorkoutDay[];
+  by_coach?: boolean;
+  awaiting_confirmation?: boolean;
+  confirmed_at?: string | null;
+  coach_name?: string | null;
 };
 
 export const isBuilding = (p?: WorkoutPlan | null) => p?.status === "queued" || p?.status === "generating";

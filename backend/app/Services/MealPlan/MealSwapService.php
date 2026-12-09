@@ -11,6 +11,7 @@ use App\Services\Ai\AiException;
 use App\Services\Ai\AiService;
 use App\Services\Billing\EntitlementService;
 use App\Services\Feedback\FeedbackSummary;
+use App\Services\Team\TeamContext;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -38,7 +39,8 @@ class MealSwapService
 
     public function swap(User $user, MealPlan $plan, Meal $meal, string $hint = 'any'): Meal
     {
-        $this->entitlements->check($user, 'meal_swap');
+        // A coach swapping a player's meal uses the coach's plan.
+        $this->entitlements->check(app(TeamContext::class)->billTo() ?? $user, 'meal_swap');
 
         $meal->load('items.food');
         $kcal = (int) round($meal->items->sum('kcal'));

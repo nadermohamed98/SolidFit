@@ -6,6 +6,7 @@ use App\Models\HealthScreening;
 use App\Models\InbodyScan;
 use App\Models\Profile;
 use App\Models\User;
+use App\Services\Team\Athlete;
 use DomainException;
 
 /**
@@ -60,6 +61,13 @@ class NutritionCalculator
 
     public const MIN_CARBS_G = 50;
 
+    /** Athletes in a coach's team: protein per kg of body weight, and the largest deficit while training hard. */
+    public const ATHLETE_PROTEIN_PER_KG = ['lose_fat' => 2.0, 'recomp' => 2.0, 'build_muscle' => 1.8, 'maintain' => 1.6];
+
+    public const YOUTH_PROTEIN_PER_KG = 1.4;
+
+    public const ATHLETE_MAX_DEFICIT = 0.10;
+
     /** Meal types and calorie shares by number of meals per day. */
     public const MEAL_SPLITS = [
         2 => [['breakfast', 0.45], ['dinner', 0.55]],
@@ -77,10 +85,10 @@ class NutritionCalculator
             throw new DomainException('Profile and a body measurement are required to calculate targets.');
         }
 
-        return $this->calculate($user->profile, $user->latestInbodyScan, $user->healthScreening);
+        return $this->calculate($user->profile, $user->latestInbodyScan, $user->healthScreening, Athlete::for($user));
     }
 
-    public function calculate(Profile $profile, InbodyScan $scan, ?HealthScreening $health = null): NutritionTargets
+    public function calculate(Profile $profile, InbodyScan $scan, ?HealthScreening $health = null, ?Athlete $athlete = null): NutritionTargets
     {
         $notes = [];
         $weight = (float) $scan->weight_kg;
@@ -88,6 +96,11 @@ class NutritionCalculator
         $age = (int) $profile->age();
         $sex = $profile->sex === 'female' ? 'female' : 'male';
         $goal = $profile->goal ?? 'maintain';
+        // Children and teens never get a calorie deficit: they eat for growth and performance.
+        if ($athlete?->isMinor() && in_array($goal, ['lose_fat', 'recomp'], true)) {
+            $goal = 'maintain';
+            $notes[] = 'youth_no_deficit';
+        }
         $lean = $scan->leanMassKg();
 
         // 1. BMR: measured lean mass is the most accurate input, then the InBody figure, then Mifflin-St Jeor.
@@ -103,9 +116,11 @@ class NutritionCalculator
         }
         $bmr = (int) round($bmr);
 
-        // 2. TDEE: daily activity plus training days.
-        $factor = (self::ACTIVITY_FACTORS[$profile->activity_level] ?? 1.2)
-            + min(7, (int) $profile->training_days_per_week) * self::TRAINING_FACTOR_PER_DAY;
+        // 2. TDEE: daily activity plus training days (a team athlete: from the sport and season phase).
+        $factor = $athlete
+            ? $athlete->activityFactor()
+            : (self::ACTIVITY_FACTORS[$profile->activity_level] ?? 1.2)
+                + min(7, (int) $profile->training_days_per_week) * self::TRAINING_FACTOR_PER_DAY;
         $tdee = (int) round($bmr * min($factor, self::MAX_ACTIVITY_FACTOR));
 
         // 3. Goal adjustment with safety limits.
@@ -117,6 +132,12 @@ class NutritionCalculator
                 $adjustment = -$maxDeficit;
                 $notes[] = 'loss_rate_cap';
             }
+        }
+
+        // Athletes still training and competing keep at most a small deficit, so performance and recovery hold.
+        if ($athlete && $adjustment < -self::ATHLETE_MAX_DEFICIT * $tdee) {
+            $adjustment = -self::ATHLETE_MAX_DEFICIT * $tdee;
+            $notes[] = 'athlete_deficit_cap';
         }
 
         if ($health?->needsCaution()) {
@@ -141,7 +162,9 @@ class NutritionCalculator
         $calories = (int) (round($calories / 10) * 10);
 
         // 4. Protein: per kg of lean mass, or of a reference weight capped at BMI 25 so heavy users aren't over-prescribed.
-        if ($lean !== null) {
+        if ($athlete) {
+            $protein = $weight * ($athlete->isMinor() ? self::YOUTH_PROTEIN_PER_KG : self::ATHLETE_PROTEIN_PER_KG[$goal]);
+        } elseif ($lean !== null) {
             $protein = $lean * self::PROTEIN_PER_KG_LEAN[$goal];
         } else {
             $referenceWeight = $height > 0 ? min($weight, 25 * ($height / 100) ** 2) : $weight;

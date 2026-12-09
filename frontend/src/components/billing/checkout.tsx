@@ -312,7 +312,9 @@ export function CheckoutPage() {
   const t = useTranslations("checkout");
   const loc = useLocale();
   const { data: me } = useMe();
-  const { data, isLoading, isError } = useCheckout();
+  // The coaches page links here with ?plan=coach_25; otherwise Pro.
+  const [planKey] = useState(() => (typeof window === "undefined" ? "pro" : new URLSearchParams(window.location.search).get("plan") ?? "pro"));
+  const { data, isLoading, isError } = useCheckout(planKey);
   const [selected, setSelected] = useState<string | null>(null);
 
   // Pricing cards link here with ?option=yearly; otherwise start on the first option.
@@ -328,7 +330,8 @@ export function CheckoutPage() {
   const price = data.prices.find((p) => p.key === selected) ?? data.prices[0];
   const pending = data.requests.find((r) => r.status === "pending");
   const lastRejected = !pending && data.requests[0]?.status === "rejected" ? data.requests[0] : null;
-  const isPro = me?.plan.key !== "free";
+  // Renewing the plan they already have, rather than buying a new one.
+  const isPro = me?.plan.key === data.plan.key;
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">

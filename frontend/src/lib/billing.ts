@@ -50,8 +50,19 @@ export type PublicPlan = {
   features: Record<FeatureKey, { enabled: boolean; limit: number | null; period: "month" | "day" | null }>;
 };
 
+/** A Coach Bundle tier: team size, monthly price and what each player gets a month. */
+export type CoachPlan = {
+  key: string;
+  name: string;
+  description: string | null;
+  prices: PlanPrice[];
+  players: number | null;
+  per_player: { meal_plans: number | null; inbody: number | null; workouts: number | null };
+};
+
 export type PlansResponse = {
   plans: PublicPlan[];
+  coach_plans?: CoachPlan[];
   features: Record<FeatureKey, { type: "switch" | "quota"; label: string; description: string }>;
 };
 

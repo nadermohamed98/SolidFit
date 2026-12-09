@@ -29,6 +29,7 @@ export type Targets = {
 export type Totals = { kcal: number; protein_g: number; carbs_g: number; fat_g: number; cost_egp: number | null };
 
 export type PlanItem = {
+  id?: number;
   food_id: number;
   name: string;
   category: string;
@@ -75,6 +76,11 @@ export type MealPlan = {
   completed_at: string | null;
   feedback?: Feedback | null;
   days?: PlanDay[];
+  /** Coach Bundle: made by the member's coach; hidden from the member until the coach confirms it. */
+  by_coach?: boolean;
+  awaiting_confirmation?: boolean;
+  confirmed_at?: string | null;
+  coach_name?: string | null;
 };
 
 export const isGenerating = (p?: MealPlan | null) => p?.status === "queued" || p?.status === "generating";

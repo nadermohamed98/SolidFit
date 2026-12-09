@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SuggestedByCoach;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,13 +18,15 @@ class WorkoutPlan extends Model
 
     public const STATUS_FAILED = 'failed';
 
+    use SuggestedByCoach;
+
     protected $fillable = [
-        'status', 'days_per_week', 'location', 'goal', 'inputs', 'provider', 'model', 'attempts', 'error', 'started_at', 'completed_at',
+        'created_by_id', 'confirmed_at', 'status', 'days_per_week', 'location', 'goal', 'inputs', 'provider', 'model', 'attempts', 'error', 'started_at', 'completed_at',
     ];
 
     protected function casts(): array
     {
-        return ['inputs' => 'array', 'started_at' => 'datetime', 'completed_at' => 'datetime'];
+        return ['inputs' => 'array', 'started_at' => 'datetime', 'completed_at' => 'datetime', 'confirmed_at' => 'datetime'];
     }
 
     public function user(): BelongsTo

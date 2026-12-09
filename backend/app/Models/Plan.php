@@ -12,6 +12,9 @@ class Plan extends Model
 
     public const PRO = 'pro';
 
+    /** Coach Bundle tiers, by team size. */
+    public const COACH_TIERS = ['coach_10', 'coach_25', 'coach_50'];
+
     protected $fillable = ['key', 'name_en', 'name_ar', 'description_en', 'description_ar', 'is_active', 'sort'];
 
     protected function casts(): array
@@ -54,6 +57,16 @@ class Plan extends Model
     public static function pro(): self
     {
         return static::where('key', self::PRO)->firstOrFail();
+    }
+
+    public function isCoach(): bool
+    {
+        return in_array($this->key, self::COACH_TIERS, true);
+    }
+
+    public function scopeCoachTiers(Builder $query): Builder
+    {
+        return $query->whereIn('key', self::COACH_TIERS);
     }
 
     public function isFree(): bool

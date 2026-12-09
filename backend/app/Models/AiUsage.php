@@ -12,7 +12,7 @@ class AiUsage extends Model
     public const UPDATED_AT = null;
 
     protected $fillable = [
-        'user_id', 'feature', 'provider', 'model', 'input_tokens', 'output_tokens', 'cache_read_tokens',
+        'user_id', 'billed_to_user_id', 'feature', 'provider', 'model', 'input_tokens', 'output_tokens', 'cache_read_tokens',
         'cache_write_tokens', 'cost_usd', 'duration_ms', 'success', 'error',
     ];
 

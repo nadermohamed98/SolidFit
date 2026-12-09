@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\ActAsTeamPlayer;
 use App\Http\Middleware\EnsureActiveAccount;
 use App\Http\Middleware\EnsureEntitled;
 use App\Http\Middleware\SetLocale;
@@ -19,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
         $middleware->api(append: [SetLocale::class, EnsureActiveAccount::class]);
         $middleware->trustProxies(at: '*'); // behind nginx in Docker
-        $middleware->alias(['entitled' => EnsureEntitled::class]);
+        $middleware->alias(['entitled' => EnsureEntitled::class, 'team.player' => ActAsTeamPlayer::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

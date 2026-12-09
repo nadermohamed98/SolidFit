@@ -20,6 +20,11 @@ class WorkoutPlanResource extends JsonResource
         return [
             'id' => $this->id,
             'status' => $this->status,
+            // Coach Bundle: a coach's suggestion for a player, hidden from the player until confirmed.
+            'by_coach' => $this->isCoachSuggestion(),
+            'awaiting_confirmation' => $this->awaitingConfirmation(),
+            'confirmed_at' => $this->confirmed_at?->toIso8601String(),
+            'coach_name' => $this->isCoachSuggestion() ? $this->createdBy?->name : null,
             'error' => $this->error,
             'days_per_week' => $this->days_per_week,
             'location' => $this->location,

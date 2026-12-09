@@ -4,6 +4,7 @@ namespace App\Services\Workout;
 
 use App\Models\Exercise;
 use App\Models\WorkoutPlan;
+use App\Services\Team\Athlete;
 use Illuminate\Support\Collection;
 use Prism\Prism\Schema\ArraySchema;
 use Prism\Prism\Schema\NumberSchema;
@@ -46,9 +47,13 @@ class WorkoutPrompt
      * @param  list<string>  $healthFlags
      * @param  list<string>  $feedback  problems with the previous attempt
      */
-    public function user(WorkoutPlan $plan, ?string $sex, ?int $age, string $activity, array $allowed, array $healthFlags, array $feedback = []): string
+    public function user(WorkoutPlan $plan, ?string $sex, ?int $age, string $activity, array $allowed, array $healthFlags, array $feedback = [], ?Athlete $athlete = null): string
     {
-        $lines = [
+        $lines = [];
+        if ($athlete) {
+            $lines[] = $athlete->promptBlock()."\nThis plan comes ON TOP of team practice: strength, power, injury prevention and mobility for this sport, not extra conditioning. Keep sessions short (30–45 min).";
+        }
+        $lines = [...$lines,
             "Write a weekly plan with exactly {$plan->days_per_week} training days (day_index 0 to ".($plan->days_per_week - 1).').',
             "Goal: {$plan->goal}. Trains at: {$plan->location}. Activity level: {$activity}.".($sex ? " Sex: {$sex}." : '').($age ? " Age: {$age}." : ''),
             'Allowed exercise ids: '.implode(', ', $allowed),

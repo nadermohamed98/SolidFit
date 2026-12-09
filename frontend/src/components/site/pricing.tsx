@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, Crown, Minus } from "lucide-react";
+import { ArrowRight, Check, Crown, Minus } from "lucide-react";
+import { ExerciseFigure } from "@/components/workouts/exercise-figure";
 import { Link } from "@/i18n/navigation";
 import type { FeatureKey, PlanPrice, PlansResponse, PublicPlan } from "@/lib/billing";
 import { formatEgp, formatNumber } from "@/lib/format";
@@ -67,6 +68,39 @@ function PriceCard({ card, index }: { card: Card; index: number }) {
       )}
       {body}
     </motion.div>
+  );
+}
+
+/** "Are you a coach?": the Coach Bundle sits beside the member plans and opens its own page. */
+function CoachCallout({ data }: { data: PlansResponse }) {
+  const t = useTranslations("landing.pricing.coach");
+  const locale = useLocale();
+  const cheapest = data.coach_plans?.[0]?.prices[0];
+  if (!data.coach_plans?.length) return null;
+
+  return (
+    <Reveal delay={0.1}>
+      <Link
+        href="/coaches"
+        className="glass group mx-auto mt-8 flex max-w-5xl flex-col items-center gap-6 rounded-3xl p-6 transition hover:border-primary/60 sm:flex-row sm:p-8"
+      >
+        <div className="flex shrink-0 items-end" aria-hidden>
+          {["jumping_jack", "squat", "high_knees"].map((p, i) => (
+            <div key={p} className={i === 1 ? "w-20" : "w-14"}>
+              <ExerciseFigure pattern={p} />
+            </div>
+          ))}
+        </div>
+        <div className="flex-1 text-center sm:text-start">
+          <p className="text-xl font-bold">{t("title")}</p>
+          <p className="mt-1 text-sm text-muted">{t("body")}</p>
+          {cheapest && <p className="mt-2 text-sm font-semibold text-primary-light">{t("from", { price: formatEgp(cheapest.price_egp, locale) })}</p>}
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-card px-5 py-3 font-semibold transition group-hover:bg-primary group-hover:text-on-primary">
+          {t("cta")} <ArrowRight className="size-4 rtl:rotate-180" />
+        </span>
+      </Link>
+    </Reveal>
   );
 }
 
@@ -143,6 +177,7 @@ export function Pricing({ data }: { data: PlansResponse | null }) {
             <PriceCard key={card.key} card={card} index={i} />
           ))}
         </div>
+        <CoachCallout data={data} />
         <Comparison data={data} free={free} pro={pro} />
         <Reveal delay={0.2}>
           <p className="mt-10 text-center text-sm text-muted">{t("note")}</p>

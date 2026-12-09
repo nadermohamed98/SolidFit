@@ -20,6 +20,10 @@ export type Me = {
   payment: MemberPayment | null;
   has_accepted_legal_before: boolean;
   pending_legal: PendingLegal[];
+  /** Coach Bundle: set while the member has (or had, with teams left) a coach plan. */
+  coach?: { active: boolean } | null;
+  /** The team whose coach manages this member's plans. */
+  team?: { name: string; coach_name: string | null } | null;
 };
 
 /** Current user, or null when logged out. */

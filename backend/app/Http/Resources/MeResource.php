@@ -40,6 +40,10 @@ class MeResource extends JsonResource
                 'days_left' => $paidUntil ? max(0, (int) ceil(now()->diffInSeconds($paidUntil, false) / 86400)) : null,
             ],
             'features' => $entitlements->summary($this->resource),
+            // Coach Bundle: shows the Team pages (also read-only after the plan ends, while teams exist).
+            'coach' => $plan->isCoach() || $this->coachedTeams()->exists() ? ['active' => $plan->isCoach()] : null,
+            // The team this member plays in, if a coach manages their plans.
+            'team' => ($team = $this->currentTeam()) ? ['name' => $team->name, 'coach_name' => $team->coach?->name] : null,
             // The payment the member is waiting on, or the last answer they haven't had for long.
             'payment' => ($payment = $this->paymentRequests()
                 ->where(fn ($q) => $q->where('status', PaymentRequest::STATUS_PENDING)

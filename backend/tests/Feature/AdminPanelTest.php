@@ -74,12 +74,18 @@ class AdminPanelTest extends TestCase
     {
         $food = Food::first();
         $doc = LegalDocument::first();
+        // A coach with a team, so the Teams table has a row to render.
+        $coach = User::create(['phone' => '+201099999999', 'name' => 'Coach']);
+        app(EntitlementService::class)->grant($coach, Plan::where('key', 'coach_10')->first(), 30);
+        $team = $coach->coachedTeams()->create(['name' => 'U14', 'sport' => 'football', 'season_phase' => 'in']);
+        $team->memberships()->create(['player_id' => $this->member->id]);
         $pages = [
             '/admin', '/admin/users', "/admin/users/{$this->member->id}", "/admin/users/{$this->member->id}/edit",
             '/admin/foods', "/admin/foods/{$food->id}/edit", '/admin/foods/create',
             '/admin/plans', '/admin/plans/'.Plan::pro()->id.'/edit', '/admin/subscriptions', '/admin/subscriptions/create',
             '/admin/legal-documents', "/admin/legal-documents/{$doc->id}", '/admin/legal-documents/create',
             '/admin/ai-usage', '/admin/ai-model', '/admin/otp', '/admin/feedback', '/admin/exercises', '/admin/exercises/create',
+            '/admin/teams', '/admin/plans/'.Plan::where('key', 'coach_10')->value('id').'/edit',
         ];
 
         $this->actingAs($this->staff(locale: $locale));
@@ -121,6 +127,19 @@ class AdminPanelTest extends TestCase
         $this->actingAs($this->member)->getJson('/api/me')
             ->assertJsonPath('plan.key', 'pro')
             ->assertJsonPath('features.budget_insights.enabled', true);
+    }
+
+    public function test_admins_can_grant_a_coach_tier(): void
+    {
+        Livewire::actingAs($this->staff())
+            ->test(ViewUser::class, ['record' => $this->member->getRouteKey()])
+            ->callAction('grantPro', ['plan' => 'coach_25', 'days' => 30])
+            ->assertHasNoActionErrors();
+
+        $this->actingAs($this->member)->getJson('/api/me')
+            ->assertJsonPath('plan.key', 'coach_25')
+            ->assertJsonPath('coach.active', true)
+            ->assertJsonPath('features.team_players.limit', 25);
     }
 
     public function test_revoke_and_suspend(): void

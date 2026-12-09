@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Models\MealPlan;
 use App\Services\MealPlan\PlanGenerator;
+use App\Services\Team\TeamContext;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Throwable;
@@ -23,6 +24,10 @@ class GeneratePlanJob implements ShouldQueue
     {
         $plan = MealPlan::find($this->mealPlanId);
         if ($plan && $plan->isActive()) {
+            // A coach's suggestion for a player: AI cost goes to the coach.
+            if ($plan->isCoachSuggestion() && $plan->createdBy) {
+                app(TeamContext::class)->actFor($plan->createdBy, $plan->user);
+            }
             $generator->generate($plan);
         }
     }

@@ -3,7 +3,7 @@ import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo";
 
 /** Public pages in every language, each listing its translations. */
-const PAGES = ["", "/legal/terms", "/legal/privacy", "/legal/disclaimer", "/legal/refund"];
+const PAGES = ["", "/coaches", "/legal/terms", "/legal/privacy", "/legal/disclaimer", "/legal/refund"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.flatMap((path) =>

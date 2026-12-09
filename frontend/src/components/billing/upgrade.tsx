@@ -139,6 +139,9 @@ function UpgradeModal({ feature, onClose }: { feature?: FeatureKey; onClose: () 
                   </Link>
                 ))}
               </div>
+              <Link href="/coaches" onClick={onClose} className="block text-center text-xs font-semibold text-primary-light hover:underline">
+                {t("areYouCoach")}
+              </Link>
               <div className="flex items-center justify-between gap-4">
                 <p className="text-xs text-muted">{t("viaInstapay")}</p>
                 <Link
